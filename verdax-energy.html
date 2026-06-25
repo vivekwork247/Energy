@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verdax Energy — Clean Energy Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          forest:      '#0D3326',
+          'forest-md': '#1A5C3E',
+          'forest-lt': '#2E7D57',
+          accent:      '#1A9B5C',
+          'accent-lt': '#E8F8EF',
+          'accent-md': '#C3EDDA',
+          mist:        '#F5F9F6',
+          surface:     '#FFFFFF',
+          border:      '#D6E8DC',
+          muted:       '#6B8070',
+          'text-main': '#0D2B1E',
+          'text-sub':  '#4A6358',
+        },
+        fontFamily: {
+          display: ['Space Grotesk','sans-serif'],
+          body:    ['Inter','sans-serif'],
+          mono:    ['Space Mono','monospace'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: #F5F9F6; color: #0D2B1E; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+  /* ── NAV ── */
+  #navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    background: rgba(245,249,246,0.0);
+    transition: background 0.3s, box-shadow 0.3s, backdrop-filter 0.3s;
+  }
+  #navbar.scrolled {
+    background: rgba(245,249,246,0.92);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 1px 0 #D6E8DC;
+  }
+
+  /* ── LOGO ICON ── */
+  .logo-bolt { background: #1A9B5C; border-radius: 8px; width:32px; height:32px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+
+  /* ── NAV LINK ── */
+  .nav-link { font-size:14px; color:#4A6358; font-family:'Inter',sans-serif; text-decoration:none; transition:color .2s; position:relative; padding-bottom:2px; }
+  .nav-link::after { content:''; position:absolute; bottom:0; left:0; width:0; height:1.5px; background:#1A9B5C; transition:width .2s; }
+  .nav-link:hover { color:#0D3326; }
+  .nav-link:hover::after { width:100%; }
+  .nav-link.active { color:#0D3326; font-weight:600; }
+  .nav-link.active::after { width:100%; }
+
+  /* ── DROPDOWN ── */
+  .nav-dropdown { position:relative; }
+  .dropdown-panel {
+    position:absolute; top:calc(100% + 12px); left:50%; transform:translateX(-50%);
+    background:#fff; border:1px solid #D6E8DC; border-radius:14px;
+    box-shadow: 0 8px 32px rgba(13,51,38,0.1);
+    min-width:220px; padding:8px; opacity:0; pointer-events:none;
+    transition: opacity .2s, transform .2s;
+    transform: translateX(-50%) translateY(6px);
+  }
+  .nav-dropdown:hover .dropdown-panel { opacity:1; pointer-events:all; transform:translateX(-50%) translateY(0); }
+  .dropdown-item { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:8px; color:#4A6358; font-size:14px; text-decoration:none; transition:background .15s, color .15s; cursor:pointer; }
+  .dropdown-item:hover { background:#E8F8EF; color:#0D3326; }
+  .dropdown-item .d-icon { width:28px; height:28px; border-radius:6px; background:#E8F8EF; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    background:#1A9B5C; color:#fff;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px;
+    border:none; border-radius:10px; cursor:pointer; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition: background .2s, box-shadow .2s, transform .15s;
+  }
+  .btn-primary:hover { background:#158a4f; box-shadow:0 4px 20px rgba(26,155,92,0.3); transform:translateY(-1px); }
+  .btn-outline {
+    background:transparent; color:#0D3326;
+    font-family:'Space Grotesk',sans-serif; font-weight:500; font-size:14px;
+    border:1.5px solid #D6E8DC; border-radius:10px; cursor:pointer; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition: border-color .2s, color .2s, background .2s;
+  }
+  .btn-outline:hover { border-color:#1A9B5C; color:#1A9B5C; background:#E8F8EF; }
+
+  /* ── BADGE ── */
+  .badge { display:inline-flex; align-items:center; gap:6px; background:#E8F8EF; border:1px solid #C3EDDA; color:#1A9B5C; border-radius:100px; padding:5px 14px; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.06em; }
+
+  /* ── CARDS ── */
+  .card { background:#fff; border:1px solid #D6E8DC; border-radius:18px; transition:border-color .25s, box-shadow .25s, transform .25s; }
+  .card:hover { border-color:#C3EDDA; box-shadow:0 8px 32px rgba(26,155,92,0.08); transform:translateY(-4px); }
+
+  /* ── SERVICE ICON ── */
+  .svc-icon { width:48px; height:48px; border-radius:12px; background:#E8F8EF; border:1px solid #C3EDDA; display:flex; align-items:center; justify-content:center; transition:background .2s; }
+  .card:hover .svc-icon { background:#C3EDDA; }
+
+  /* ── STAT BOX ── */
+  .stat-box { background:#fff; border:1px solid #D6E8DC; border-radius:14px; padding:20px 24px; }
+
+  /* ── PROCESS STEP ── */
+  .step-circle { width:44px; height:44px; border-radius:50%; border:2px solid #C3EDDA; background:#fff; display:flex; align-items:center; justify-content:center; font-family:'Space Mono',monospace; font-size:13px; color:#1A9B5C; font-weight:700; position:relative; z-index:1; flex-shrink:0; transition:border-color .2s, background .2s; }
+  .step-wrap:hover .step-circle { border-color:#1A9B5C; background:#E8F8EF; }
+
+  /* ── INPUT ── */
+  .vdx-input { background:#fff; border:1.5px solid #D6E8DC; border-radius:10px; color:#0D2B1E; padding:13px 15px; font-family:'Inter',sans-serif; font-size:14px; width:100%; outline:none; transition:border-color .2s, box-shadow .2s; }
+  .vdx-input:focus { border-color:#1A9B5C; box-shadow:0 0 0 3px rgba(26,155,92,0.08); }
+  .vdx-input::placeholder { color:#A0B4A8; }
+  select.vdx-input { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%236B8070'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; background-size:20px; }
+
+  /* ── SCROLL FADE ── */
+  .fade-up { opacity:0; transform:translateY(28px); transition:opacity .65s ease, transform .65s ease; }
+  .fade-up.in { opacity:1; transform:translateY(0); }
+
+  /* ── MARQUEE ── */
+  .marquee-inner { display:flex; gap:36px; animation:marquee 22s linear infinite; white-space:nowrap; }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ── RING ── */
+  .ring-fill { fill:none; stroke:#1A9B5C; stroke-width:3; stroke-linecap:round; stroke-dasharray:502; stroke-dashoffset:502; transition:stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1); }
+  .ring-track { fill:none; stroke:#D6E8DC; stroke-width:3; }
+
+  /* ── PULSE ── */
+  .pulse { width:8px; height:8px; border-radius:50%; background:#1A9B5C; position:relative; flex-shrink:0; }
+  .pulse::after { content:''; position:absolute; inset:-4px; border-radius:50%; border:1.5px solid #1A9B5C; animation:pulse-ring 2s ease-out infinite; }
+  @keyframes pulse-ring { 0%{opacity:.7;transform:scale(.8)} 100%{opacity:0;transform:scale(2.2)} }
+
+  /* ── PAGE TRANSITION ── */
+  #page-root { transition:opacity .2s; }
+
+  /* ── FOOTER LINK ── */
+  .f-link { color:#6B8070; font-size:14px; text-decoration:none; transition:color .2s; }
+  .f-link:hover { color:#1A9B5C; }
+
+  /* ── MOBILE MENU ── */
+  #mob-menu { display:none; }
+  #mob-menu.open { display:block; }
+
+  /* ── GRID BG ── */
+  .grid-bg { background-image: linear-gradient(rgba(26,155,92,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(26,155,92,.04) 1px, transparent 1px); background-size:64px 64px; }
+
+  /* ── HERO LARGE TEXT ── */
+  .hero-h { font-family:'Space Grotesk',sans-serif; font-weight:700; line-height:1.05; letter-spacing:-.02em; color:#0D3326; }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb { display:flex; align-items:center; gap:6px; font-size:13px; color:#6B8070; font-family:'Inter',sans-serif; margin-bottom:28px; }
+  .breadcrumb a { color:#1A9B5C; text-decoration:none; cursor:pointer; }
+  .breadcrumb a:hover { text-decoration:underline; }
+
+  /* ── PRODUCT PAGE HERO ── */
+  .product-hero { background: linear-gradient(135deg, #E8F8EF 0%, #F5F9F6 60%); border-bottom:1px solid #D6E8DC; }
+
+  /* ── FEATURE ROW ── */
+  .feature-row { display:flex; gap:12px; align-items:flex-start; padding:16px 0; border-bottom:1px solid #EDF5F0; }
+  .feature-row:last-child { border-bottom:none; }
+  .f-check { width:20px; height:20px; border-radius:50%; background:#E8F8EF; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+
+  /* ── CERT PILL ── */
+  .cert-pill { border:1px solid #D6E8DC; border-radius:8px; padding:10px 16px; display:flex; align-items:center; gap:8px; background:#fff; font-size:13px; color:#4A6358; }
+
+  /* ── CTA STRIP ── */
+  .cta-strip { background:linear-gradient(135deg, #0D3326 0%, #1A5C3E 100%); border-radius:20px; }
+
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background:#F5F9F6; }
+  ::-webkit-scrollbar-thumb { background:#C3EDDA; border-radius:3px; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     NAV
+══════════════════════════════════ -->
+<nav id="navbar" class="px-6 md:px-12 py-4">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+    <a href="#" onclick="navigate('home')" class="flex items-center gap-2.5 cursor-pointer">
+      <div class="logo-bolt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" class="w-4 h-4">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+      </div>
+      <span class="font-display font-semibold text-lg text-forest tracking-tight">verdax <span class="text-accent">energy</span></span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-7">
+      <a class="nav-link" onclick="navigate('home')" href="#">Home</a>
+      <div class="nav-dropdown">
+        <span class="nav-link cursor-pointer flex items-center gap-1">
+          Solutions
+          <svg viewBox="0 0 16 16" fill="currentColor" class="w-3 h-3 opacity-50"><path d="M4.22 6.22a.75.75 0 011.06 0L8 8.94l2.72-2.72a.75.75 0 111.06 1.06l-3.25 3.25a.75.75 0 01-1.06 0L4.22 7.28a.75.75 0 010-1.06z"/></svg>
+        </span>
+        <div class="dropdown-panel">
+          <div class="dropdown-item" onclick="navigate('wind-energy')">
+            <div class="d-icon"><svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg></div>
+            Wind Energy
+          </div>
+          <div class="dropdown-item" onclick="navigate('solar-pv')">
+            <div class="d-icon"><svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg></div>
+            Solar PV Panels
+          </div>
+          <div class="dropdown-item" onclick="navigate('energy-storage')">
+            <div class="d-icon"><svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 10.5h.375c.621 0 1.125.504 1.125 1.125v2.25c0 .621-.504 1.125-1.125 1.125H21M3.75 18h15A2.25 2.25 0 0021 15.75v-6a2.25 2.25 0 00-2.25-2.25h-15A2.25 2.25 0 001.5 9.75v6A2.25 2.25 0 003.75 18z"/></svg></div>
+            Energy Storage
+          </div>
+          <div class="dropdown-item" onclick="navigate('ev-charging')">
+            <div class="d-icon"><svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg></div>
+            EV Charging
+          </div>
+          <div class="dropdown-item" onclick="navigate('smart-energy')">
+            <div class="d-icon"><svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0H3"/></svg></div>
+            Smart Energy Management
+          </div>
+        </div>
+      </div>
+      <a class="nav-link" onclick="navigate('about')" href="#">About</a>
+      <a class="nav-link" onclick="navigate('contact')" href="#">Contact</a>
+    </div>
+
+    <div class="hidden md:flex items-center gap-4">
+      <div class="flex items-center gap-2 text-xs text-muted font-mono">
+        <div class="pulse"></div>+1 (800) 983-2740
+      </div>
+      <button onclick="navigate('contact')" class="btn-primary px-5 py-2.5">Get an estimate</button>
+    </div>
+
+    <button id="ham" class="md:hidden flex flex-col gap-1.5 p-2" onclick="toggleMob()">
+      <span class="w-5 h-0.5 bg-forest block"></span>
+      <span class="w-5 h-0.5 bg-forest block"></span>
+      <span class="w-3 h-0.5 bg-accent block"></span>
+    </button>
+  </div>
+
+  <div id="mob-menu" class="md:hidden bg-white border-t border-border mt-3 px-6 py-4 space-y-1">
+    <div class="text-xs font-mono text-muted uppercase tracking-wider mb-3 pt-1">Solutions</div>
+    <div class="dropdown-item rounded-lg" onclick="navigate('wind-energy');toggleMob()">Wind Energy</div>
+    <div class="dropdown-item rounded-lg" onclick="navigate('solar-pv');toggleMob()">Solar PV Panels</div>
+    <div class="dropdown-item rounded-lg" onclick="navigate('energy-storage');toggleMob()">Energy Storage</div>
+    <div class="dropdown-item rounded-lg" onclick="navigate('ev-charging');toggleMob()">EV Charging</div>
+    <div class="dropdown-item rounded-lg" onclick="navigate('smart-energy');toggleMob()">Smart Energy Management</div>
+    <div class="border-t border-border my-3"></div>
+    <div class="dropdown-item rounded-lg" onclick="navigate('about');toggleMob()">About</div>
+    <div class="dropdown-item rounded-lg" onclick="navigate('contact');toggleMob()">Contact</div>
+    <button onclick="navigate('contact');toggleMob()" class="btn-primary w-full justify-center py-3 mt-3">Get an estimate</button>
+  </div>
+</nav>
+
+<div id="page-root"></div>
+
+<!-- ══════════════════════════════════
+     FOOTER
+══════════════════════════════════ -->
+<footer class="border-t border-border px-6 md:px-12 py-14 bg-white">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-4 gap-10 mb-10">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2.5 mb-4">
+          <div class="logo-bolt"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" class="w-4 h-4"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <span class="font-display font-semibold text-lg text-forest">verdax <span class="text-accent">energy</span></span>
+        </div>
+        <p class="text-text-sub text-sm leading-relaxed max-w-xs mb-5">Clean, renewable energy solutions for homes and businesses. Certified engineers, tailored installations, lasting results.</p>
+        <div class="flex gap-3 flex-wrap">
+          <div class="cert-pill"><span class="text-accent font-bold">✓</span> NABCEP Certified</div>
+          <div class="cert-pill"><span class="text-accent font-bold">✓</span> ISO 9001</div>
+          <div class="cert-pill"><span class="text-accent font-bold">✓</span> IREC Accredited</div>
+        </div>
+      </div>
+      <div>
+        <div class="text-xs font-mono text-muted uppercase tracking-wider mb-4">Solutions</div>
+        <div class="space-y-2.5">
+          <div><a onclick="navigate('wind-energy')" class="f-link cursor-pointer">Wind Energy</a></div>
+          <div><a onclick="navigate('solar-pv')" class="f-link cursor-pointer">Solar PV Panels</a></div>
+          <div><a onclick="navigate('energy-storage')" class="f-link cursor-pointer">Energy Storage</a></div>
+          <div><a onclick="navigate('ev-charging')" class="f-link cursor-pointer">EV Charging</a></div>
+          <div><a onclick="navigate('smart-energy')" class="f-link cursor-pointer">Smart Energy Management</a></div>
+        </div>
+      </div>
+      <div>
+        <div class="text-xs font-mono text-muted uppercase tracking-wider mb-4">Company</div>
+        <div class="space-y-2.5">
+          <div><a onclick="navigate('about')" class="f-link cursor-pointer">About Us</a></div>
+          <div><a onclick="navigate('contact')" class="f-link cursor-pointer">Contact</a></div>
+          <div><a href="#" class="f-link">Privacy Policy</a></div>
+          <div><a href="#" class="f-link">Terms of Use</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="pt-6 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="text-sm text-muted">© 2026 Verdax Energy · All rights reserved</div>
+      <div class="text-xs text-muted font-mono">hello@verdaxenergy.com · +1 (800) 983-2740</div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════
+     PAGE TEMPLATES
+══════════════════════════════════ -->
+
+<!-- ── HOME ── -->
+<template id="tpl-home">
+  <section class="grid-bg pt-36 pb-20 px-6 md:px-12 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] rounded-full opacity-20 pointer-events-none" style="background:radial-gradient(circle,#C3EDDA,transparent 70%)"></div>
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+        <div class="fade-up">
+          <div class="badge mb-7">NABCEP · ISO 9001 · IREC ACCREDITED</div>
+          <h1 class="hero-h text-5xl md:text-6xl lg:text-[68px] mb-6">
+            Clean power.<br>
+            <span class="text-accent">Smarter</span> living.<br>
+            <span class="text-text-sub" style="font-weight:400">Zero compromise.</span>
+          </h1>
+          <p class="text-text-sub text-lg leading-relaxed mb-10 max-w-md">Verdax Energy designs and installs wind, solar, battery storage, EV charging, and smart energy systems — reducing your carbon footprint and energy bills from day one.</p>
+          <div class="flex flex-wrap gap-4 mb-14">
+            <button onclick="navigate('contact')" class="btn-primary px-7 py-3.5">
+              Request an estimate
+              <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/></svg>
+            </button>
+            <button onclick="navigate('about')" class="btn-outline px-7 py-3.5">Meet the team</button>
+          </div>
+          <div class="flex gap-10 flex-wrap">
+            <div><div class="font-mono text-3xl font-bold text-forest">98<span class="text-accent">%</span></div><div class="text-xs text-muted mt-1">Customer satisfaction rate</div></div>
+            <div style="border-left:1px solid #D6E8DC;padding-left:40px"><div class="font-mono text-3xl font-bold text-forest">500<span class="text-accent">+</span></div><div class="text-xs text-muted mt-1">Installations completed</div></div>
+            <div style="border-left:1px solid #D6E8DC;padding-left:40px"><div class="font-mono text-3xl font-bold text-forest">30K<span class="text-accent">+</span></div><div class="text-xs text-muted mt-1">Tonnes CO₂ avoided</div></div>
+          </div>
+        </div>
+        <!-- Ring diagram -->
+        <div class="flex justify-center items-center relative fade-up" style="transition-delay:.1s">
+          <div style="position:relative;width:320px;height:320px;">
+            <svg viewBox="0 0 200 200" style="position:absolute;inset:0;width:100%;height:100%;">
+              <circle class="ring-track" cx="100" cy="100" r="90"/>
+              <circle id="r-outer" class="ring-fill" cx="100" cy="100" r="90" transform="rotate(-90 100 100)" style="stroke-dasharray:565"/>
+            </svg>
+            <svg viewBox="0 0 200 200" style="position:absolute;inset:0;width:100%;height:100%;">
+              <circle class="ring-track" cx="100" cy="100" r="68" style="stroke:#EDF5F0"/>
+              <circle id="r-mid" class="ring-fill" cx="100" cy="100" r="68" transform="rotate(-90 100 100)" style="stroke:#2E7D57;stroke-dasharray:427;stroke-dashoffset:427"/>
+            </svg>
+            <svg viewBox="0 0 200 200" style="position:absolute;inset:0;width:100%;height:100%;">
+              <circle class="ring-track" cx="100" cy="100" r="46" style="stroke:#EDF5F0"/>
+              <circle id="r-inner" class="ring-fill" cx="100" cy="100" r="46" transform="rotate(-90 100 100)" style="stroke:#C3EDDA;stroke-dasharray:289;stroke-dashoffset:289"/>
+            </svg>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+              <div class="font-mono text-accent text-xs tracking-widest mb-1">CO₂ SAVED</div>
+              <div class="font-display font-bold text-forest" style="font-size:42px;line-height:1">30K+</div>
+              <div class="text-muted text-xs mt-1">Tonnes · Since 2018</div>
+            </div>
+          </div>
+          <div style="position:absolute;right:-16px;top:50%;transform:translateY(-50%)" class="space-y-3">
+            <div class="flex items-center gap-2"><div style="width:8px;height:8px;border-radius:2px;background:#1A9B5C"></div><span class="text-xs text-muted">Wind Energy</span></div>
+            <div class="flex items-center gap-2"><div style="width:8px;height:8px;border-radius:2px;background:#2E7D57"></div><span class="text-xs text-muted">Solar PV</span></div>
+            <div class="flex items-center gap-2"><div style="width:8px;height:8px;border-radius:2px;background:#C3EDDA"></div><span class="text-xs text-muted">Storage & EV</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="py-4 border-y border-border bg-white overflow-hidden">
+    <div class="marquee-inner">
+      <span class="text-xs font-mono text-muted uppercase tracking-widest">Wind Energy</span><span class="text-accent text-sm mx-1">✦</span>
+      <span class="text-xs font-mono text-muted uppercase tracking-widest">Solar PV Panels</span><span class="text-accent text-sm mx-1">✦</span>
+      <span class="text-xs font-mono text-muted uppercase tracking-widest">Battery Storage</span><span class="text-accent text-sm mx-1">✦</span>
+      <span class="text-xs font-mono text-muted uppercase tracking-widest">EV Charging</span><span class="text-accent text-sm mx-1">✦</span>
+      <span class="text-xs font-mono text-muted uppercase tracking-widest">Smart Energy Management</span><span class="text-accent text-sm mx-1">✦</span>
+      <span class="text-xs font-mono text-muted uppercase tracking-widest">NABCEP Certified</span><span class="text-accent text-sm mx-1">✦</span>
+      <span class="text-xs font-mono text-muted uppercase tracking-widest">Wind Energy</span><span class="text-accent text-sm mx-1">✦</span>
+      <span class="text-xs font-mono text-muted uppercase tracking-widest">Solar PV Panels</span><span class="text-accent text-sm mx-1">✦</span>
+      <span class="text-xs font-mono text-muted uppercase tracking-widest">Battery Storage</span><span class="text-accent text-sm mx-1">✦</span>
+      <span class="text-xs font-mono text-muted uppercase tracking-widest">EV Charging</span><span class="text-accent text-sm mx-1">✦</span>
+      <span class="text-xs font-mono text-muted uppercase tracking-widest">Smart Energy Management</span><span class="text-accent text-sm mx-1">✦</span>
+      <span class="text-xs font-mono text-muted uppercase tracking-widest">NABCEP Certified</span><span class="text-accent text-sm mx-1">✦</span>
+    </div>
+  </div>
+
+  <!-- Solutions grid -->
+  <section class="py-20 px-6 md:px-12 bg-mist">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-14 fade-up">
+        <div class="badge mb-5">OUR SOLUTIONS</div>
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <h2 class="font-display text-4xl md:text-5xl font-bold text-forest leading-tight">Technology that pays<br>for itself.</h2>
+          <p class="text-text-sub text-sm max-w-xs leading-relaxed">Every system is engineered for your specific site and energy profile — not off a shelf.</p>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-3 lg:grid-cols-5 gap-4">
+
+        <div class="card p-6 cursor-pointer fade-up" onclick="navigate('wind-energy')" style="transition-delay:.05s">
+          <div class="svc-icon mb-5"><svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg></div>
+          <div class="font-mono text-xs text-accent/60 mb-1.5 tracking-wider">01</div>
+          <h3 class="font-display font-semibold text-base text-forest mb-2">Wind Energy</h3>
+          <p class="text-text-sub text-xs leading-relaxed mb-4">Small and mid-scale wind turbines for residential and commercial sites with strong wind resources.</p>
+          <div class="flex items-center justify-between pt-3 border-t border-border">
+            <span class="text-xs font-mono text-accent">Up to 15kW</span>
+            <span class="text-xs text-muted flex items-center gap-1">More <svg viewBox="0 0 16 16" fill="currentColor" class="w-3 h-3"><path fill-rule="evenodd" d="M6.22 4.22a.75.75 0 011.06 0l3.25 3.25a.75.75 0 010 1.06l-3.25 3.25a.75.75 0 01-1.06-1.06L8.94 8 6.22 5.28a.75.75 0 010-1.06z" clip-rule="evenodd"/></svg></span>
+          </div>
+        </div>
+
+        <div class="card p-6 cursor-pointer fade-up" onclick="navigate('solar-pv')" style="transition-delay:.08s">
+          <div class="svc-icon mb-5"><svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg></div>
+          <div class="font-mono text-xs text-accent/60 mb-1.5 tracking-wider">02</div>
+          <h3 class="font-display font-semibold text-base text-forest mb-2">Solar PV Panels</h3>
+          <p class="text-text-sub text-xs leading-relaxed mb-4">High-efficiency photovoltaic systems that generate clean electricity and cut grid dependency from day one.</p>
+          <div class="flex items-center justify-between pt-3 border-t border-border">
+            <span class="text-xs font-mono text-accent">0% VAT rated</span>
+            <span class="text-xs text-muted flex items-center gap-1">More <svg viewBox="0 0 16 16" fill="currentColor" class="w-3 h-3"><path fill-rule="evenodd" d="M6.22 4.22a.75.75 0 011.06 0l3.25 3.25a.75.75 0 010 1.06l-3.25 3.25a.75.75 0 01-1.06-1.06L8.94 8 6.22 5.28a.75.75 0 010-1.06z" clip-rule="evenodd"/></svg></span>
+          </div>
+        </div>
+
+        <div class="card p-6 cursor-pointer fade-up" onclick="navigate('energy-storage')" style="transition-delay:.11s">
+          <div class="svc-icon mb-5"><svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 10.5h.375c.621 0 1.125.504 1.125 1.125v2.25c0 .621-.504 1.125-1.125 1.125H21M3.75 18h15A2.25 2.25 0 0021 15.75v-6a2.25 2.25 0 00-2.25-2.25h-15A2.25 2.25 0 001.5 9.75v6A2.25 2.25 0 003.75 18z"/></svg></div>
+          <div class="font-mono text-xs text-accent/60 mb-1.5 tracking-wider">03</div>
+          <h3 class="font-display font-semibold text-base text-forest mb-2">Energy Storage</h3>
+          <p class="text-text-sub text-xs leading-relaxed mb-4">Battery systems that store surplus renewable energy and release it when you need it most — day or night.</p>
+          <div class="flex items-center justify-between pt-3 border-t border-border">
+            <span class="text-xs font-mono text-accent">10–100 kWh</span>
+            <span class="text-xs text-muted flex items-center gap-1">More <svg viewBox="0 0 16 16" fill="currentColor" class="w-3 h-3"><path fill-rule="evenodd" d="M6.22 4.22a.75.75 0 011.06 0l3.25 3.25a.75.75 0 010 1.06l-3.25 3.25a.75.75 0 01-1.06-1.06L8.94 8 6.22 5.28a.75.75 0 010-1.06z" clip-rule="evenodd"/></svg></span>
+          </div>
+        </div>
+
+        <div class="card p-6 cursor-pointer fade-up" onclick="navigate('ev-charging')" style="transition-delay:.14s">
+          <div class="svc-icon mb-5"><svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg></div>
+          <div class="font-mono text-xs text-accent/60 mb-1.5 tracking-wider">04</div>
+          <h3 class="font-display font-semibold text-base text-forest mb-2">EV Charging</h3>
+          <p class="text-text-sub text-xs leading-relaxed mb-4">Home and commercial EV charger installation, including smart scheduling to charge on surplus solar power.</p>
+          <div class="flex items-center justify-between pt-3 border-t border-border">
+            <span class="text-xs font-mono text-accent">7–22 kW units</span>
+            <span class="text-xs text-muted flex items-center gap-1">More <svg viewBox="0 0 16 16" fill="currentColor" class="w-3 h-3"><path fill-rule="evenodd" d="M6.22 4.22a.75.75 0 011.06 0l3.25 3.25a.75.75 0 010 1.06l-3.25 3.25a.75.75 0 01-1.06-1.06L8.94 8 6.22 5.28a.75.75 0 010-1.06z" clip-rule="evenodd"/></svg></span>
+          </div>
+        </div>
+
+        <div class="card p-6 cursor-pointer fade-up" onclick="navigate('smart-energy')" style="transition-delay:.17s">
+          <div class="svc-icon mb-5"><svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0H3"/></svg></div>
+          <div class="font-mono text-xs text-accent/60 mb-1.5 tracking-wider">05</div>
+          <h3 class="font-display font-semibold text-base text-forest mb-2">Smart Energy</h3>
+          <p class="text-text-sub text-xs leading-relaxed mb-4">AI-driven energy management platforms that monitor, predict, and optimise your entire energy ecosystem in real time.</p>
+          <div class="flex items-center justify-between pt-3 border-t border-border">
+            <span class="text-xs font-mono text-accent">Live dashboard</span>
+            <span class="text-xs text-muted flex items-center gap-1">More <svg viewBox="0 0 16 16" fill="currentColor" class="w-3 h-3"><path fill-rule="evenodd" d="M6.22 4.22a.75.75 0 011.06 0l3.25 3.25a.75.75 0 010 1.06l-3.25 3.25a.75.75 0 01-1.06-1.06L8.94 8 6.22 5.28a.75.75 0 010-1.06z" clip-rule="evenodd"/></svg></span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="py-20 px-6 md:px-12 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-14 fade-up text-center">
+        <div class="badge mb-5">THE PROCESS</div>
+        <h2 class="font-display text-4xl font-bold text-forest">Your path to clean energy.</h2>
+      </div>
+      <div class="relative fade-up">
+        <div class="hidden md:block absolute top-[21px] left-[12%] right-[12%] h-px bg-border"></div>
+        <div class="grid md:grid-cols-5 gap-6">
+          <div class="step-wrap flex flex-col items-center text-center gap-3 p-4">
+            <div class="step-circle">1</div>
+            <div class="text-xs font-mono text-accent/70 uppercase tracking-wider">Discover</div>
+            <h4 class="font-display font-semibold text-sm text-forest">Site Assessment</h4>
+            <p class="text-muted text-xs leading-relaxed">We assess your site's energy potential — remotely or on-site.</p>
+          </div>
+          <div class="step-wrap flex flex-col items-center text-center gap-3 p-4">
+            <div class="step-circle">2</div>
+            <div class="text-xs font-mono text-accent/70 uppercase tracking-wider">Design</div>
+            <h4 class="font-display font-semibold text-sm text-forest">System Design</h4>
+            <p class="text-muted text-xs leading-relaxed">Engineers size and design the optimal system for your needs.</p>
+          </div>
+          <div class="step-wrap flex flex-col items-center text-center gap-3 p-4">
+            <div class="step-circle" style="border-color:#1A9B5C;background:#E8F8EF">3</div>
+            <div class="text-xs font-mono text-accent/70 uppercase tracking-wider">Propose</div>
+            <h4 class="font-display font-semibold text-sm text-forest">Detailed Proposal</h4>
+            <p class="text-muted text-xs leading-relaxed">Clear scope, pricing, and projected savings — no hidden costs.</p>
+          </div>
+          <div class="step-wrap flex flex-col items-center text-center gap-3 p-4">
+            <div class="step-circle">4</div>
+            <div class="text-xs font-mono text-accent/70 uppercase tracking-wider">Install</div>
+            <h4 class="font-display font-semibold text-sm text-forest">Installation</h4>
+            <p class="text-muted text-xs leading-relaxed">Certified engineers install and commission your system to spec.</p>
+          </div>
+          <div class="step-wrap flex flex-col items-center text-center gap-3 p-4">
+            <div class="step-circle">5</div>
+            <div class="text-xs font-mono text-accent/70 uppercase tracking-wider">Monitor</div>
+            <h4 class="font-display font-semibold text-sm text-forest">Ongoing Support</h4>
+            <p class="text-muted text-xs leading-relaxed">Live monitoring, performance reports, and proactive maintenance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 px-6 md:px-12 bg-mist">
+    <div class="max-w-7xl mx-auto">
+      <div class="cta-strip p-10 md:p-14 flex flex-col md:flex-row items-center justify-between gap-8 fade-up">
+        <div>
+          <h2 class="font-display font-bold text-3xl md:text-4xl text-white mb-2">Ready to go renewable?</h2>
+          <p class="text-white/60 text-sm">A free site assessment is your first step — no obligation, no hard sell.</p>
+        </div>
+        <button onclick="navigate('contact')" class="btn-primary px-8 py-4 flex-shrink-0" style="background:#fff;color:#0D3326">
+          Book a free assessment
+          <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+</template>
+
+<!-- ── WIND ENERGY ── -->
+<template id="tpl-wind-energy">
+  <div class="product-hero pt-32 pb-16 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="breadcrumb"><a onclick="navigate('home')">Home</a><span>/</span><span>Solutions</span><span>/</span><span class="text-forest font-medium">Wind Energy</span></div>
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="fade-up">
+          <div class="badge mb-5">WIND ENERGY</div>
+          <h1 class="hero-h text-5xl md:text-6xl mb-5">Harness the wind.<br><span class="text-accent">Power your world.</span></h1>
+          <p class="text-text-sub text-lg leading-relaxed mb-8">Small and mid-scale wind turbines turn a consistent natural resource into clean electricity — 24 hours a day, regardless of sunlight. Ideal for rural properties, farms, and light commercial sites.</p>
+          <div class="flex gap-4 flex-wrap">
+            <button onclick="navigate('contact')" class="btn-primary px-7 py-3.5">Get a wind assessment</button>
+            <a href="#wind-how" class="btn-outline px-7 py-3.5">How it works</a>
+          </div>
+        </div>
+        <div class="fade-up" style="transition-delay:.1s">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="stat-box"><div class="font-mono text-3xl font-bold text-forest mb-1">15<span class="text-accent">kW</span></div><div class="text-muted text-xs">Max residential output</div></div>
+            <div class="stat-box"><div class="font-mono text-3xl font-bold text-forest mb-1">25<span class="text-accent">yr</span></div><div class="text-muted text-xs">Design lifespan</div></div>
+            <div class="stat-box col-span-2"><div class="font-mono text-2xl font-bold text-accent mb-1">Generates power day & night</div><div class="text-muted text-xs">Unlike solar, wind works around the clock when conditions are right</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section id="wind-how" class="py-20 px-6 md:px-12 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-16 items-start">
+        <div class="fade-up">
+          <div class="badge mb-5">WHAT'S INCLUDED</div>
+          <h2 class="font-display text-4xl font-bold text-forest mb-6">A complete wind<br>energy system.</h2>
+          <div class="space-y-0">
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Wind resource analysis & site survey</div><div class="text-muted text-xs mt-0.5">We assess average wind speeds, turbulence, and obstructions</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Grid-tied or off-grid turbine options</div><div class="text-muted text-xs mt-0.5">Flexible configuration for any site topology</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Planning permission support</div><div class="text-muted text-xs mt-0.5">We prepare and submit documentation on your behalf</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Inverter and grid connection</div><div class="text-muted text-xs mt-0.5">Full balance-of-system supplied and installed</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Remote performance monitoring</div><div class="text-muted text-xs mt-0.5">Real-time yield data and alerts via the Verdax app</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Compatible with battery storage</div><div class="text-muted text-xs mt-0.5">Pair with our storage systems for 24/7 self-sufficiency</div></div></div>
+          </div>
+        </div>
+        <div class="fade-up" style="transition-delay:.1s">
+          <div class="rounded-2xl p-8 border border-border bg-mist">
+            <div class="text-xs font-mono text-muted uppercase tracking-wider mb-4">Is wind right for my site?</div>
+            <div class="space-y-3">
+              <div class="p-4 bg-white rounded-xl border border-border"><div class="font-semibold text-forest mb-1">Average wind speed ≥ 5 m/s</div><div class="text-muted text-xs">Rural, coastal, and elevated sites tend to qualify</div></div>
+              <div class="p-4 bg-white rounded-xl border border-border"><div class="font-semibold text-forest mb-1">Open land without dense obstructions</div><div class="text-muted text-xs">Trees and buildings within 200m can reduce yield significantly</div></div>
+              <div class="p-4 bg-white rounded-xl border border-border"><div class="font-semibold text-forest mb-1">Suitable ground conditions for tower</div><div class="text-muted text-xs">We conduct a ground survey before finalising design</div></div>
+              <div class="p-4 bg-white rounded-xl border border-border"><div class="font-semibold text-forest mb-1">Grid connection or off-grid load</div><div class="text-muted text-xs">Both configurations are fully supported</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="py-16 px-6 md:px-12 bg-mist">
+    <div class="max-w-7xl mx-auto">
+      <div class="cta-strip p-10 flex flex-col md:flex-row items-center justify-between gap-8 fade-up">
+        <div><h3 class="font-display font-bold text-2xl text-white mb-1">Find out if wind works for you.</h3><p class="text-white/60 text-sm">We start with a free wind resource analysis — no commitment required.</p></div>
+        <button onclick="navigate('contact')" class="btn-primary px-8 py-4 flex-shrink-0" style="background:#fff;color:#0D3326">Get a free assessment</button>
+      </div>
+    </div>
+  </section>
+</template>
+
+<!-- ── SOLAR PV ── -->
+<template id="tpl-solar-pv">
+  <div class="product-hero pt-32 pb-16 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="breadcrumb"><a onclick="navigate('home')">Home</a><span>/</span><span>Solutions</span><span>/</span><span class="text-forest font-medium">Solar PV Panels</span></div>
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="fade-up">
+          <div class="badge mb-5">SOLAR PV PANELS</div>
+          <h1 class="hero-h text-5xl md:text-6xl mb-5">Generate your own<br><span class="text-accent">clean electricity.</span></h1>
+          <p class="text-text-sub text-lg leading-relaxed mb-8">Solar photovoltaic panels turn sunlight into electricity for your home or business — reducing your energy bill from day one and protecting you against future tariff increases.</p>
+          <div class="flex gap-4 flex-wrap">
+            <button onclick="navigate('contact')" class="btn-primary px-7 py-3.5">Get a solar quote</button>
+            <a href="#solar-how" class="btn-outline px-7 py-3.5">System overview</a>
+          </div>
+        </div>
+        <div class="fade-up" style="transition-delay:.1s">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="stat-box"><div class="font-mono text-3xl font-bold text-forest mb-1">25<span class="text-accent">yr</span></div><div class="text-muted text-xs">Panel performance warranty</div></div>
+            <div class="stat-box"><div class="font-mono text-3xl font-bold text-forest mb-1">0<span class="text-accent">%</span></div><div class="text-muted text-xs">VAT on solar installations</div></div>
+            <div class="stat-box col-span-2"><div class="font-mono text-2xl font-bold text-accent mb-1">Earn from surplus power</div><div class="text-muted text-xs">Feed-in tariffs and net metering pay you for energy sent back to the grid</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section id="solar-how" class="py-20 px-6 md:px-12 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-16 items-start">
+        <div class="fade-up">
+          <div class="badge mb-5">WHAT'S INCLUDED</div>
+          <h2 class="font-display text-4xl font-bold text-forest mb-6">A complete solar<br>energy system.</h2>
+          <div class="space-y-0">
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">High-efficiency monocrystalline panels</div><div class="text-muted text-xs mt-0.5">Premium panels from tier-1 manufacturers</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Hybrid inverter — battery-ready from day one</div><div class="text-muted text-xs mt-0.5">Add storage later without any reinstallation</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Optional battery storage add-on</div><div class="text-muted text-xs mt-0.5">Store daytime generation, use it at night</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Live monitoring via the Verdax app</div><div class="text-muted text-xs mt-0.5">Track generation, consumption, and savings in real time</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">NABCEP certified installation</div><div class="text-muted text-xs mt-0.5">Required for most feed-in tariff programmes</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Grid interconnection paperwork handled</div><div class="text-muted text-xs mt-0.5">We manage all utility applications on your behalf</div></div></div>
+          </div>
+        </div>
+        <div class="fade-up" style="transition-delay:.1s">
+          <div class="rounded-2xl border border-border p-8 bg-mist">
+            <div class="text-xs font-mono text-muted uppercase tracking-wider mb-5">Is my property suitable?</div>
+            <div class="space-y-4 text-sm">
+              <div class="p-4 bg-white rounded-xl border border-border"><div class="font-semibold text-forest mb-1">South, SW, or SE facing roof</div><div class="text-muted text-xs">Optimal — east/west still delivers strong returns</div></div>
+              <div class="p-4 bg-white rounded-xl border border-border"><div class="font-semibold text-forest mb-1">Roof area from ~20 m²</div><div class="text-muted text-xs">Enough for a 4 kWp system suited to most homes</div></div>
+              <div class="p-4 bg-white rounded-xl border border-border"><div class="font-semibold text-forest mb-1">Minimal shading</div><div class="text-muted text-xs">Panel optimisers can mitigate partial shading</div></div>
+              <div class="p-4 bg-white rounded-xl border border-border"><div class="font-semibold text-forest mb-1">Daytime energy use or battery storage</div><div class="text-muted text-xs">Self-consumption maximises your return on investment</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="py-16 px-6 md:px-12 bg-mist">
+    <div class="max-w-7xl mx-auto">
+      <div class="cta-strip p-10 flex flex-col md:flex-row items-center justify-between gap-8 fade-up">
+        <div><h3 class="font-display font-bold text-2xl text-white mb-1">Find out how much you could save.</h3><p class="text-white/60 text-sm">We'll size the right system for your roof and consumption profile.</p></div>
+        <button onclick="navigate('contact')" class="btn-primary px-8 py-4 flex-shrink-0" style="background:#fff;color:#0D3326">Get a solar quote</button>
+      </div>
+    </div>
+  </section>
+</template>
+
+<!-- ── ENERGY STORAGE ── -->
+<template id="tpl-energy-storage">
+  <div class="product-hero pt-32 pb-16 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="breadcrumb"><a onclick="navigate('home')">Home</a><span>/</span><span>Solutions</span><span>/</span><span class="text-forest font-medium">Energy Storage</span></div>
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="fade-up">
+          <div class="badge mb-5">ENERGY STORAGE & BATTERIES</div>
+          <h1 class="hero-h text-5xl md:text-6xl mb-5">Store it.<br><span class="text-accent">Use it anytime.</span></h1>
+          <p class="text-text-sub text-lg leading-relaxed mb-8">Battery energy storage systems capture surplus electricity from solar panels or the grid during low-tariff periods — and discharge it when you need it most, cutting bills and grid dependency dramatically.</p>
+          <div class="flex gap-4 flex-wrap">
+            <button onclick="navigate('contact')" class="btn-primary px-7 py-3.5">Get a storage quote</button>
+            <a href="#storage-how" class="btn-outline px-7 py-3.5">How it works</a>
+          </div>
+        </div>
+        <div class="fade-up" style="transition-delay:.1s">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="stat-box"><div class="font-mono text-3xl font-bold text-forest mb-1">100<span class="text-accent">kWh</span></div><div class="text-muted text-xs">Max residential capacity</div></div>
+            <div class="stat-box"><div class="font-mono text-3xl font-bold text-forest mb-1">10<span class="text-accent">yr</span></div><div class="text-muted text-xs">Battery cell warranty</div></div>
+            <div class="stat-box col-span-2"><div class="font-mono text-2xl font-bold text-accent mb-1">90%+ round-trip efficiency</div><div class="text-muted text-xs">Modern lithium cells waste almost nothing in charge/discharge cycles</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section id="storage-how" class="py-20 px-6 md:px-12 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-16 items-start">
+        <div class="fade-up">
+          <div class="badge mb-5">HOW IT WORKS</div>
+          <h2 class="font-display text-4xl font-bold text-forest mb-6">Smart storage for<br>every scenario.</h2>
+          <p class="text-text-sub leading-relaxed mb-8">Whether paired with solar, wind, or used as a standalone grid buffer, our battery systems use intelligent software to charge at the lowest cost and discharge when electricity prices or demand are highest.</p>
+          <div class="space-y-0">
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Lithium iron phosphate (LFP) cells</div><div class="text-muted text-xs mt-0.5">Safest chemistry — no thermal runaway risk</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Modular design — expand capacity later</div><div class="text-muted text-xs mt-0.5">Start with 10 kWh and scale as your needs grow</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Time-of-use tariff optimisation</div><div class="text-muted text-xs mt-0.5">Charge cheap overnight, discharge during peak rates</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Blackout / backup power mode</div><div class="text-muted text-xs mt-0.5">Keep critical loads running during grid outages</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Compatible with all major solar inverters</div><div class="text-muted text-xs mt-0.5">Retrofit to your existing PV system in a single day</div></div></div>
+          </div>
+        </div>
+        <div class="fade-up" style="transition-delay:.1s">
+          <div class="rounded-2xl border border-border p-8 bg-mist">
+            <div class="text-xs font-mono text-muted uppercase tracking-wider mb-5">Use cases</div>
+            <div class="space-y-3">
+              <div class="p-4 bg-white rounded-xl border border-border"><div class="font-semibold text-forest mb-1">Solar self-consumption boost</div><div class="text-muted text-xs">Use the solar you generate at night instead of selling it cheaply</div></div>
+              <div class="p-4 bg-white rounded-xl border border-border"><div class="font-semibold text-forest mb-1">Tariff arbitrage</div><div class="text-muted text-xs">Charge during cheap off-peak hours, discharge at peak rates</div></div>
+              <div class="p-4 bg-white rounded-xl border border-border"><div class="font-semibold text-forest mb-1">Backup power</div><div class="text-muted text-xs">Seamless switchover during grid outages for critical loads</div></div>
+              <div class="p-4 bg-white rounded-xl border border-border"><div class="font-semibold text-forest mb-1">Off-grid capability</div><div class="text-muted text-xs">Combine with wind or solar for full energy independence</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="py-16 px-6 md:px-12 bg-mist">
+    <div class="max-w-7xl mx-auto">
+      <div class="cta-strip p-10 flex flex-col md:flex-row items-center justify-between gap-8 fade-up">
+        <div><h3 class="font-display font-bold text-2xl text-white mb-1">Ready to store your own energy?</h3><p class="text-white/60 text-sm">We'll size the right battery system for your usage and budget.</p></div>
+        <button onclick="navigate('contact')" class="btn-primary px-8 py-4 flex-shrink-0" style="background:#fff;color:#0D3326">Get a storage quote</button>
+      </div>
+    </div>
+  </section>
+</template>
+
+<!-- ── EV CHARGING ── -->
+<template id="tpl-ev-charging">
+  <div class="product-hero pt-32 pb-16 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="breadcrumb"><a onclick="navigate('home')">Home</a><span>/</span><span>Solutions</span><span>/</span><span class="text-forest font-medium">EV Charging</span></div>
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="fade-up">
+          <div class="badge mb-5">EV CHARGING SOLUTIONS</div>
+          <h1 class="hero-h text-5xl md:text-6xl mb-5">Charge smarter.<br><span class="text-accent">Drive cleaner.</span></h1>
+          <p class="text-text-sub text-lg leading-relaxed mb-8">From single home chargers to multi-bay commercial fleets — Verdax Energy installs, configures, and connects EV charging infrastructure that works seamlessly with your renewable energy setup.</p>
+          <div class="flex gap-4 flex-wrap">
+            <button onclick="navigate('contact')" class="btn-primary px-7 py-3.5">Get an EV charging quote</button>
+          </div>
+        </div>
+        <div class="fade-up" style="transition-delay:.1s">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="stat-box"><div class="font-mono text-3xl font-bold text-forest mb-1">22<span class="text-accent">kW</span></div><div class="text-muted text-xs">Maximum AC charge rate</div></div>
+            <div class="stat-box"><div class="font-mono text-3xl font-bold text-forest mb-1">1<span class="text-accent">day</span></div><div class="text-muted text-xs">Typical installation time</div></div>
+            <div class="stat-box col-span-2"><div class="font-mono text-2xl font-bold text-accent mb-1">Solar-integrated smart charging</div><div class="text-muted text-xs">Automatically charge your EV on surplus solar — for near-zero fuel cost</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section class="py-20 px-6 md:px-12 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-16 items-start">
+        <div class="fade-up">
+          <div class="badge mb-5">OUR EV OFFER</div>
+          <h2 class="font-display text-4xl font-bold text-forest mb-6">Home, fleet, and<br>commercial charging.</h2>
+          <div class="space-y-0">
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Home wallbox — 7 kW tethered or untethered</div><div class="text-muted text-xs mt-0.5">Charge a full battery overnight from empty</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">3-phase 22 kW chargers for fast top-ups</div><div class="text-muted text-xs mt-0.5">Ideal for commercial premises and multi-vehicle sites</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Solar-integrated charging mode</div><div class="text-muted text-xs mt-0.5">Divert surplus PV generation directly to your vehicle</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">OCPP-compatible management software</div><div class="text-muted text-xs mt-0.5">Remote monitoring, access control, and billing for fleets</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Load balancing to protect your supply</div><div class="text-muted text-xs mt-0.5">Dynamic power management prevents tripping your main fuse</div></div></div>
+          </div>
+        </div>
+        <div class="fade-up" style="transition-delay:.1s">
+          <div class="rounded-2xl border border-border p-8 bg-mist">
+            <div class="text-xs font-mono text-muted uppercase tracking-wider mb-5">Why charge at home with solar?</div>
+            <div class="space-y-3">
+              <div class="p-4 bg-white rounded-xl border border-border"><div class="font-semibold text-forest mb-1">Near-zero fuel cost</div><div class="text-muted text-xs">Drive on sunshine — surplus solar charges your car for free</div></div>
+              <div class="p-4 bg-white rounded-xl border border-border"><div class="font-semibold text-forest mb-1">Overnight off-peak charging</div><div class="text-muted text-xs">Smart scheduling charges at the cheapest tariff window automatically</div></div>
+              <div class="p-4 bg-white rounded-xl border border-border"><div class="font-semibold text-forest mb-1">V2H — vehicle-to-home</div><div class="text-muted text-xs">Compatible chargers can draw power back from your EV battery during outages</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="py-16 px-6 md:px-12 bg-mist">
+    <div class="max-w-7xl mx-auto">
+      <div class="cta-strip p-10 flex flex-col md:flex-row items-center justify-between gap-8 fade-up">
+        <div><h3 class="font-display font-bold text-2xl text-white mb-1">Power your drive with clean energy.</h3><p class="text-white/60 text-sm">Get a charger installed and solar-integrated in as little as one day.</p></div>
+        <button onclick="navigate('contact')" class="btn-primary px-8 py-4 flex-shrink-0" style="background:#fff;color:#0D3326">Get a quote</button>
+      </div>
+    </div>
+  </section>
+</template>
+
+<!-- ── SMART ENERGY ── -->
+<template id="tpl-smart-energy">
+  <div class="product-hero pt-32 pb-16 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="breadcrumb"><a onclick="navigate('home')">Home</a><span>/</span><span>Solutions</span><span>/</span><span class="text-forest font-medium">Smart Energy Management</span></div>
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="fade-up">
+          <div class="badge mb-5">SMART ENERGY MANAGEMENT</div>
+          <h1 class="hero-h text-5xl md:text-6xl mb-5">Your energy,<br><span class="text-accent">intelligently managed.</span></h1>
+          <p class="text-text-sub text-lg leading-relaxed mb-8">Our AI-driven energy management platform connects all your energy assets — solar, batteries, EV chargers, heating — and orchestrates them in real time to minimise cost and carbon, automatically.</p>
+          <div class="flex gap-4 flex-wrap">
+            <button onclick="navigate('contact')" class="btn-primary px-7 py-3.5">Book a demo</button>
+          </div>
+        </div>
+        <div class="fade-up" style="transition-delay:.1s">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="stat-box"><div class="font-mono text-3xl font-bold text-forest mb-1">30<span class="text-accent">%</span></div><div class="text-muted text-xs">Avg. additional bill savings vs unmanaged</div></div>
+            <div class="stat-box"><div class="font-mono text-3xl font-bold text-forest mb-1">24<span class="text-accent">/7</span></div><div class="text-muted text-xs">Autonomous real-time optimisation</div></div>
+            <div class="stat-box col-span-2"><div class="font-mono text-2xl font-bold text-accent mb-1">One dashboard for everything</div><div class="text-muted text-xs">Solar, wind, storage, EV, and heating — all in a single app</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section class="py-20 px-6 md:px-12 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-16 items-start">
+        <div class="fade-up">
+          <div class="badge mb-5">PLATFORM FEATURES</div>
+          <h2 class="font-display text-4xl font-bold text-forest mb-6">Control every watt<br>you generate.</h2>
+          <div class="space-y-0">
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Real-time generation & consumption dashboard</div><div class="text-muted text-xs mt-0.5">See exactly where every kWh is coming from and going</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">AI forecast-based scheduling</div><div class="text-muted text-xs mt-0.5">Weather and tariff forecasts drive automated decisions</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Dynamic tariff integration</div><div class="text-muted text-xs mt-0.5">Syncs with your energy supplier for half-hourly price signals</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Fault detection & performance alerts</div><div class="text-muted text-xs mt-0.5">Automatic notifications if any device underperforms</div></div></div>
+            <div class="feature-row"><div class="f-check"><svg class="w-3 h-3 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div><div><div class="font-medium text-forest text-sm">Monthly carbon & savings reports</div><div class="text-muted text-xs mt-0.5">Detailed breakdowns sent straight to your inbox</div></div></div>
+          </div>
+        </div>
+        <div class="fade-up" style="transition-delay:.1s">
+          <div class="rounded-2xl border border-border p-8 bg-mist">
+            <div class="text-xs font-mono text-muted uppercase tracking-wider mb-5">Connected devices</div>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 p-3 bg-white rounded-xl border border-border"><div class="w-2 h-2 rounded-full bg-accent flex-shrink-0"></div><span class="text-sm text-forest">Solar PV inverters (all major brands)</span></div>
+              <div class="flex items-center gap-3 p-3 bg-white rounded-xl border border-border"><div class="w-2 h-2 rounded-full bg-accent flex-shrink-0"></div><span class="text-sm text-forest">Wind turbine controllers</span></div>
+              <div class="flex items-center gap-3 p-3 bg-white rounded-xl border border-border"><div class="w-2 h-2 rounded-full bg-accent flex-shrink-0"></div><span class="text-sm text-forest">Battery management systems</span></div>
+              <div class="flex items-center gap-3 p-3 bg-white rounded-xl border border-border"><div class="w-2 h-2 rounded-full bg-accent flex-shrink-0"></div><span class="text-sm text-forest">EV chargers (OCPP compatible)</span></div>
+              <div class="flex items-center gap-3 p-3 bg-white rounded-xl border border-border"><div class="w-2 h-2 rounded-full bg-accent flex-shrink-0"></div><span class="text-sm text-forest">Smart meters and heat pumps</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="py-16 px-6 md:px-12 bg-mist">
+    <div class="max-w-7xl mx-auto">
+      <div class="cta-strip p-10 flex flex-col md:flex-row items-center justify-between gap-8 fade-up">
+        <div><h3 class="font-display font-bold text-2xl text-white mb-1">See the platform in action.</h3><p class="text-white/60 text-sm">Book a free 30-minute demo with one of our energy engineers.</p></div>
+        <button onclick="navigate('contact')" class="btn-primary px-8 py-4 flex-shrink-0" style="background:#fff;color:#0D3326">Book a demo</button>
+      </div>
+    </div>
+  </section>
+</template>
+
+<!-- ── ABOUT ── -->
+<template id="tpl-about">
+  <div class="product-hero pt-32 pb-16 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="breadcrumb"><a onclick="navigate('home')">Home</a><span>/</span><span class="text-forest font-medium">About</span></div>
+      <div class="max-w-2xl fade-up">
+        <div class="badge mb-5">ABOUT VERDAX ENERGY</div>
+        <h1 class="hero-h text-5xl md:text-6xl mb-5">Engineers, not<br><span class="text-accent">salespeople.</span></h1>
+        <p class="text-text-sub text-lg leading-relaxed">Founded by a team of renewable energy engineers — every system we recommend is sized by physics and data, never by sales targets.</p>
+      </div>
+    </div>
+  </div>
+  <section class="py-20 px-6 md:px-12 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-16">
+        <div class="fade-up">
+          <h2 class="font-display text-3xl font-bold text-forest mb-5">Our mission</h2>
+          <p class="text-text-sub leading-relaxed mb-5">We believe the energy transition shouldn't be complicated. Our job is to cut through the noise, select the right technologies for each site, and install them to the highest standard — so you see real savings from day one.</p>
+          <p class="text-text-sub leading-relaxed mb-8">From residential rooftop solar to commercial wind and fleet EV charging, we design integrated energy systems that work together as a single, intelligent whole.</p>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="stat-box"><div class="font-mono text-2xl font-bold text-forest mb-1">500<span class="text-accent">+</span></div><div class="text-muted text-xs">Installations completed</div></div>
+            <div class="stat-box"><div class="font-mono text-2xl font-bold text-forest mb-1">30K<span class="text-accent">t</span></div><div class="text-muted text-xs">CO₂ avoided to date</div></div>
+            <div class="stat-box"><div class="font-mono text-2xl font-bold text-forest mb-1">98<span class="text-accent">%</span></div><div class="text-muted text-xs">Customer satisfaction rate</div></div>
+            <div class="stat-box"><div class="font-mono text-2xl font-bold text-forest mb-1">3</div><div class="text-muted text-xs">Industry accreditations held</div></div>
+          </div>
+        </div>
+        <div class="fade-up" style="transition-delay:.1s">
+          <h2 class="font-display text-3xl font-bold text-forest mb-5">How we work</h2>
+          <div class="space-y-4">
+            <div class="p-5 rounded-xl bg-mist border border-border">
+              <div class="font-semibold text-forest mb-1">Data-driven, not commission-driven</div>
+              <div class="text-text-sub text-sm leading-relaxed">We model your site's energy profile before recommending any technology. If it doesn't stack up financially, we'll tell you.</div>
+            </div>
+            <div class="p-5 rounded-xl bg-mist border border-border">
+              <div class="font-semibold text-forest mb-1">We educate as we install</div>
+              <div class="text-text-sub text-sm leading-relaxed">Every customer leaves with a clear understanding of how their system works, how to read their dashboard, and how to maximise savings.</div>
+            </div>
+            <div class="p-5 rounded-xl bg-mist border border-border">
+              <div class="font-semibold text-forest mb-1">Residential and commercial</div>
+              <div class="text-text-sub text-sm leading-relaxed">We work across homes, farms, office buildings, and industrial sites — tailoring each solution to the scale and goals of the project.</div>
+            </div>
+          </div>
+          <div class="mt-6 flex gap-3 flex-wrap">
+            <div class="cert-pill"><span class="text-accent font-bold">✓</span> NABCEP Certified</div>
+            <div class="cert-pill"><span class="text-accent font-bold">✓</span> ISO 9001</div>
+            <div class="cert-pill"><span class="text-accent font-bold">✓</span> IREC Accredited</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<!-- ── CONTACT ── -->
+<template id="tpl-contact">
+  <div class="product-hero pt-32 pb-16 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="breadcrumb"><a onclick="navigate('home')">Home</a><span>/</span><span class="text-forest font-medium">Contact</span></div>
+      <div class="max-w-xl fade-up">
+        <div class="badge mb-5">GET IN TOUCH</div>
+        <h1 class="hero-h text-5xl md:text-6xl mb-5">Request a<br><span class="text-accent">free assessment.</span></h1>
+        <p class="text-text-sub text-lg leading-relaxed">Tell us about your property and energy goals. We'll get back to you with a clear, no-obligation proposal.</p>
+      </div>
+    </div>
+  </div>
+  <section class="py-20 px-6 md:px-12 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-16">
+        <div class="fade-up">
+          <h2 class="font-display text-2xl font-bold text-forest mb-8">Contact details</h2>
+          <div class="space-y-5 mb-10">
+            <a href="tel:+18009832740" class="flex items-center gap-4 group">
+              <div class="w-10 h-10 rounded-xl bg-accent-lt border border-accent-md flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg></div>
+              <div><div class="text-xs font-mono text-muted mb-0.5">PHONE · MON–FRI 8AM–6PM</div><div class="text-forest font-semibold group-hover:text-accent transition-colors">+1 (800) 983-2740</div></div>
+            </a>
+            <a href="mailto:hello@verdaxenergy.com" class="flex items-center gap-4 group">
+              <div class="w-10 h-10 rounded-xl bg-accent-lt border border-accent-md flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg></div>
+              <div><div class="text-xs font-mono text-muted mb-0.5">EMAIL</div><div class="text-forest font-semibold group-hover:text-accent transition-colors">hello@verdaxenergy.com</div></div>
+            </a>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-accent-lt border border-accent-md flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg></div>
+              <div><div class="text-xs font-mono text-muted mb-0.5">HEADQUARTERS</div><div class="text-forest text-sm leading-relaxed">Verdax Energy Inc.<br>Innovation District, Green Tech Hub</div></div>
+            </div>
+          </div>
+          <div class="p-6 rounded-2xl bg-mist border border-border">
+            <div class="text-xs font-mono text-muted uppercase tracking-wider mb-3">Our accreditations</div>
+            <div class="flex gap-3 flex-wrap">
+              <div class="cert-pill"><span class="text-accent">●</span> NABCEP Certified</div>
+              <div class="cert-pill"><span class="text-accent">●</span> ISO 9001</div>
+              <div class="cert-pill"><span class="text-accent">●</span> IREC Accredited</div>
+            </div>
+          </div>
+        </div>
+        <div class="fade-up" style="transition-delay:.1s">
+          <h2 class="font-display text-2xl font-bold text-forest mb-8">Send us a message</h2>
+          <form id="contact-form" onsubmit="handleForm(event)" class="space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+              <div><label class="text-xs font-mono text-muted uppercase tracking-wider block mb-1.5">First Name</label><input type="text" placeholder="Alex" class="vdx-input" required></div>
+              <div><label class="text-xs font-mono text-muted uppercase tracking-wider block mb-1.5">Company</label><input type="text" placeholder="Optional" class="vdx-input"></div>
+            </div>
+            <div><label class="text-xs font-mono text-muted uppercase tracking-wider block mb-1.5">Email</label><input type="email" placeholder="alex@example.com" class="vdx-input" required></div>
+            <div><label class="text-xs font-mono text-muted uppercase tracking-wider block mb-1.5">Phone</label><input type="tel" placeholder="+1 555 000 0000" class="vdx-input"></div>
+            <div><label class="text-xs font-mono text-muted uppercase tracking-wider block mb-1.5">I'm interested in</label>
+              <select class="vdx-input">
+                <option value="" disabled selected>Select a solution...</option>
+                <option>Wind Energy</option>
+                <option>Solar PV Panels</option>
+                <option>Energy Storage & Batteries</option>
+                <option>EV Charging</option>
+                <option>Smart Energy Management</option>
+                <option>Full Energy Audit</option>
+                <option>Not sure — please advise</option>
+              </select>
+            </div>
+            <div><label class="text-xs font-mono text-muted uppercase tracking-wider block mb-1.5">Tell us about your project</label><textarea placeholder="Describe your property, current energy setup, goals, or any questions..." class="vdx-input resize-none" rows="4"></textarea></div>
+            <button type="submit" class="btn-primary w-full justify-center py-4">
+              Send request
+              <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M3.105 2.289a.75.75 0 00-.826.95l1.414 4.925A1.5 1.5 0 005.135 9.25h6.115a.75.75 0 010 1.5H5.135a1.5 1.5 0 00-1.442 1.086l-1.414 4.926a.75.75 0 00.826.95 28.896 28.896 0 0015.293-7.154.75.75 0 000-1.115A28.897 28.897 0 003.105 2.289z"/></svg>
+            </button>
+            <p id="form-msg" class="hidden text-center text-sm text-accent font-medium pt-1"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+
+<!-- ══════════════════════════════════
+     SCRIPTS
+══════════════════════════════════ -->
+<script>
+  let currentPage = 'home';
+
+  function navigate(page) {
+    const root = document.getElementById('page-root');
+    root.style.opacity = '0';
+    setTimeout(() => {
+      renderPage(page);
+      root.style.opacity = '1';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }, 180);
+  }
+
+  function renderPage(page) {
+    currentPage = page;
+    const tpl = document.getElementById('tpl-' + page);
+    if (!tpl) return;
+    const root = document.getElementById('page-root');
+    root.innerHTML = tpl.innerHTML;
+
+    if (page === 'home') {
+      setTimeout(() => {
+        const ro = document.getElementById('r-outer');
+        const rm = document.getElementById('r-mid');
+        const ri = document.getElementById('r-inner');
+        if (ro) ro.style.strokeDashoffset = '120';
+        if (rm) setTimeout(() => { rm.style.strokeDashoffset = '90'; }, 250);
+        if (ri) setTimeout(() => { ri.style.strokeDashoffset = '65'; }, 500);
+      }, 300);
+    }
+
+    setTimeout(() => {
+      document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    }, 50);
+
+    document.querySelectorAll('.nav-link').forEach(a => a.classList.remove('active'));
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 36);
+  });
+
+  function toggleMob() {
+    document.getElementById('mob-menu').classList.toggle('open');
+  }
+
+  function handleForm(e) {
+    e.preventDefault();
+    const msg = document.getElementById('form-msg');
+    msg.textContent = '✓ Message received — our team will be in touch within one business day.';
+    msg.classList.remove('hidden');
+    e.target.reset();
+  }
+
+  renderPage('home');
+</script>
+</body>
+</html>
